@@ -1,0 +1,7 @@
+# Anexo de uso de IA - Antonio Araneda
+
+| Fecha | Herramienta y modelo | Objetivo | Prompt |
+| :--- | :--- | :--- | :--- |
+| 16/11/2026 | Gemini (Google) | Subir historia de usuario US-19 por PR, crear issue de decisión y revisar PR #29 (US-18) | Necesito subir mi historia de usuario US-19 al repositorio del grupo en GitHub usando PowerShell en Windows: crear la rama us19-historia, subir docs/historias-de-usuario/US-19-tablero-de-pedidos.md, abrir un PR a main, crear el issue de decisión y revisar y aprobar el PR de US-18. |
+| 23/11/2026 | Gemini (Google) | Revisar el PR #39 (usuarios y roles), correr las pruebas en local y reportar fallo por timeout | Necesito revisar el Pull Request #39 del repo MDS-BI/Grupo-05 desde la terminal: bajar la rama, correr npm install y npm test, revisar los archivos cambiados y docs/usuarios-y-roles.md, y dejar un comentario explicando el error de timeout sin aprobar ni hacer merge. |
+| 29/11/2026 | Gemini (Google) | Resumir el guion de la presentación y preparar la demo de 5 minutos del MVP | Resúmeme el guion de presentación del módulo de Ventas para una demo en vivo de 5 minutos sobre la página, demostrando que el MVP es funcional, cumple los objetivos, se ajusta a las especificaciones y no es genérico. |
