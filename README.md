@@ -31,6 +31,8 @@ Además de ordenar el trabajo diario, queremos que el módulo ayude a tomar mejo
 | Plan del módulo (resumen, aspectos técnicos y fases) | [`specs/002-modulo-ventas/plan.md`](specs/002-modulo-ventas/plan.md) |
 | Historias de usuario (US) y reparto por persona (26 de octubre) | [`specs/002-modulo-ventas/spec.md`](specs/002-modulo-ventas/spec.md#historias-de-usuario-us) |
 | Iteración 3: usuarios y roles, inicio de sesión, cuentas del equipo y panel de inicio (23 de noviembre) | [`docs/usuarios-y-roles.md`](docs/usuarios-y-roles.md), [`spec.md`, iteración 3](specs/002-modulo-ventas/spec.md#iteración-3-16--29-nov-seguridad-y-pantallas-propias) y tareas T079 a T092 en [`tasks.md`](specs/002-modulo-ventas/tasks.md) |
+| Alcance exacto del MVP presentado (30 de noviembre) y lo que queda fuera | [`spec.md`, Alcance del MVP presentado](specs/002-modulo-ventas/spec.md#alcance-del-mvp-presentado-30-nov) |
+| Anexo de uso de IA (modelos, objetivo, fecha y prompts) | [`docs/anexo-uso-de-ia.md`](docs/anexo-uso-de-ia.md) |
 | Iteración 2: modificaciones, incremental y equipos (3 de noviembre) | [`spec.md`, iteración 2](specs/002-modulo-ventas/spec.md#iteración-2-3--16-nov-modificaciones-e-incremental), tareas T053 a T078 en [`tasks.md`](specs/002-modulo-ventas/tasks.md) y equipos en [`docs/plan-de-trabajo.md`](docs/plan-de-trabajo.md#equipos-de-la-iteración-2-3--16-nov) |
 
 ![Modelo entidad-relación del módulo de Ventas](docs/mer.png)
@@ -46,7 +48,7 @@ npm install
 npm run dev        # abre http://localhost:5173
 ```
 
-Pruebas automáticas (159: 111 del template + 48 de Ventas, 17 de ellas de la iteración 3):
+Pruebas automáticas (162: 111 del template + 51 de Ventas; 17 de la iteración 3 y 3 de M-01 y M-02):
 
 ```bash
 npx vitest run     # una sola ejecución
@@ -85,6 +87,7 @@ Recorrido detallado: [specs/002-modulo-ventas/quickstart.md](specs/002-modulo-ve
 | [docs/mer.png](docs/mer.png) | Modelo entidad-relación ([fuente Mermaid](docs/mer.mmd)) |
 | [docs/usuarios-y-roles.md](docs/usuarios-y-roles.md) | Usuarios, permisos de cada rol, reglas de la cuenta y cuentas de prueba |
 | [specs/002-modulo-ventas/spec.md](specs/002-modulo-ventas/spec.md) | Especificación: historias de usuario (US-01 a US-20) con su responsable, requisitos y criterios de éxito |
+| [docs/anexo-uso-de-ia.md](docs/anexo-uso-de-ia.md) | Anexo de uso de IA que pide el curso |
 | [docs/historias-de-usuario/](docs/historias-de-usuario/) | Historias de la iteración 3 (US-15 a US-20), una por integrante |
 | [specs/002-modulo-ventas/plan.md](specs/002-modulo-ventas/plan.md) | Plan técnico y estructura del código |
 | [specs/002-modulo-ventas/research.md](specs/002-modulo-ventas/research.md) | Decisiones técnicas y alternativas descartadas |

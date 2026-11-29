@@ -2,8 +2,8 @@
 
 **Rama de la funcionalidad**: `002-modulo-ventas`
 **Creada**: 2026-10-13
-**Actualizada**: 2026-10-26 (historias de usuario, feedback del avance 01) y 2026-11-03 (modificaciones e incremental, feedback del avance 02)
-**Estado**: MVP implementado (US-01 a US-08) · Iteración 2 en curso, del 3 al 16 de noviembre (modificaciones M-01 a M-06 y nuevas US-09, US-10 y US-12)
+**Actualizada**: 2026-10-26 (historias de usuario, feedback del avance 01) y 2026-11-03 (modificaciones e incremental, feedback del avance 02); 2026-11-23 (iteración 3) y 2026-11-29 (alcance del MVP presentado)
+**Estado**: MVP presentado el 30 de noviembre de 2026: US-01 a US-08, modificaciones M-01, M-02, M-03 y M-06, US-12 (historial en el pedido), US-15, US-16, US-17 y US-20. Lo que queda fuera está en [Alcance del MVP presentado](#alcance-del-mvp-presentado-30-nov) y **no se implementa** en esta versión
 **Grupo**: 5 · Modelación de Sistemas 580211-1 · UdeC 2026-2
 **Base**: [`specs/001-erp-base-module`](../001-erp-base-module/spec.md) (template del curso)
 **Entrada**: Descripción del grupo: "Construir el módulo de Ventas de un ERP sobre el módulo base. Debe permitir registrar clientes, cotizar con una lista de precios, convertir cotizaciones en pedidos con IVA y descuentos, controlar el crédito de cada cliente, exigir aprobación para descuentos altos, registrar por qué se pierden ventas y mostrar indicadores comerciales en un panel."
@@ -49,22 +49,50 @@ Escribimos cada historia con el formato **"Como [usuario], quiero [acción], par
 | US-02 | Cotizar con la lista de precios | Vendedor/a | P1 | 1 (MVP) | Hecha · ajuste M-01 en la iteración 2 |
 | US-03 | Confirmar pedidos solo si hay crédito | Jefe/a de ventas | P1 | 1 (MVP) | Hecha · ajustes M-02 y M-06 en la iteración 2 |
 | US-04 | Aprobar descuentos sobre 10 % | Jefe/a de ventas | P1 | 1 (MVP) | Hecha · ajuste M-03 en la iteración 2 |
-| US-05 | Registrar por qué se pierde una venta | Jefe/a de ventas | P2 | 1 (MVP) | Hecha · ajuste M-04 en la iteración 2 |
+| US-05 | Registrar por qué se pierde una venta | Jefe/a de ventas | P2 | 1 (MVP) | Hecha · el ajuste M-04 queda fuera de este MVP |
 | US-06 | Ver indicadores y pronóstico | Jefe/a o gerente | P2 | 1 (MVP) | Hecha |
-| US-07 | Buscar clientes y ver sus pedidos | Vendedor/a | P2 | 1 (MVP) | Hecha · ajuste M-05 en la iteración 2 |
+| US-07 | Buscar clientes y ver sus pedidos | Vendedor/a | P2 | 1 (MVP) | Hecha · el ajuste M-05 queda fuera de este MVP |
 | US-08 | Datos de demostración y respaldo | Jefe/a de ventas | P3 | 1 (MVP) | Hecha |
-| US-09 | Mantener la lista de precios | Jefe/a de ventas | P1 | 2 (3 – 16 nov) | En curso |
-| US-10 | Ver cotizaciones por vencer y vencidas | Vendedor/a | P1 | 2 (3 – 16 nov) | En curso |
-| US-11 | Enviar la cotización al cliente | Vendedor/a | P2 | 3 (17 – 29 nov) | Pendiente |
+| US-09 | Mantener la lista de precios | Jefe/a de ventas | P1 | 2 (3 – 16 nov) | Fuera de este MVP (especificada, no programada) |
+| US-10 | Ver cotizaciones por vencer y vencidas | Vendedor/a | P1 | 2 (3 – 16 nov) | Fuera de este MVP (solo el aviso "por vencer" del panel de inicio, ver US-20) |
+| US-11 | Enviar la cotización al cliente | Vendedor/a | P2 | 3 (17 – 29 nov) | Fuera de este MVP |
 | US-12 | Ver el historial de estados de un pedido | Jefe/a de ventas | P2 | 2 (3 – 16 nov) | Hecha en parte: el historial se guarda y se ve en el pedido; falta el promedio de días en el panel |
-| US-13 | Fijar metas mensuales por vendedor | Jefe/a de ventas | P3 | 3 (17 – 29 nov) | Pendiente |
-| US-14 | Ver el stock antes de confirmar | Vendedor/a | P3 | 3 (17 – 29 nov) | Pendiente |
+| US-13 | Fijar metas mensuales por vendedor | Jefe/a de ventas | P3 | 3 (17 – 29 nov) | Fuera de este MVP |
+| US-14 | Ver el stock antes de confirmar | Vendedor/a | P3 | 3 (17 – 29 nov) | Fuera de este MVP |
 | US-15 | Iniciar y cerrar sesión con mi cuenta | Vendedor/a y Jefe/a de ventas | P1 | 3 (16 – 29 nov) | Hecha |
 | US-16 | Ver y hacer solo lo que le toca a mi rol | Jefe/a de ventas | P1 | 3 (16 – 29 nov) | Hecha |
 | US-17 | Administrar las cuentas del equipo | Jefe/a de ventas | P2 | 3 (16 – 29 nov) | Hecha |
-| US-18 | Ver mis clientes en una lista y abrir su ficha | Vendedor/a | P2 | 3 (16 – 29 nov) | Pendiente |
-| US-19 | Seguir los pedidos en un tablero por estado | Vendedor/a | P2 | 3 (16 – 29 nov) | Pendiente |
+| US-18 | Ver mis clientes en una lista y abrir su ficha | Vendedor/a | P2 | 3 (16 – 29 nov) | Fuera de este MVP |
+| US-19 | Seguir los pedidos en un tablero por estado | Vendedor/a | P2 | 3 (16 – 29 nov) | Fuera de este MVP |
 | US-20 | Panel de inicio con lo que tengo que hacer hoy | Vendedor/a y Jefe/a de ventas | P2 | 3 (16 – 29 nov) | Hecha |
+
+### Alcance del MVP presentado (30 nov)
+
+Esta sección dice exactamente qué es el MVP que presentamos. **Al regenerar el módulo desde estos specs (`/speckit.implement`), solo se implementa lo de "Dentro del MVP".** Lo de "Fuera de este MVP" está especificado para una próxima iteración y no se programa ahora.
+
+**Dentro del MVP**
+
+- US-01 a US-08 (el MVP original) con sus requisitos FR-V01 a FR-V18.
+- Modificaciones M-01 (montos con formato de pesos), M-02 (líneas bloqueadas en gris y sin ✕), M-03 (motivo del descuento visible y comentario obligatorio al rechazar) y M-06 (filtro por estado y vendedor): FR-V25, FR-V26, FR-V27 y FR-V30.
+- US-12 en parte: el historial de estados se guarda y se ve en el pedido, con fecha y nombre de quien hizo el cambio (FR-V22 y FR-V40).
+- US-15 (inicio de sesión), US-16 (permisos por rol), US-17 (cuentas del equipo) y US-20 (panel de inicio con pendientes): FR-V31 a FR-V45.
+
+**Fuera de este MVP (no implementar)**
+
+| Qué | Requisito | Por qué queda fuera |
+|---|---|---|
+| US-09 Lista de precios editable | FR-V19 | No alcanzó a programarse en la iteración 2. Hoy la lista de precios viene del perfil (`ventas.js`) |
+| US-10 Cotización vencida (bloqueo y motivo "Cotización vencida") | FR-V20 | Solo está el aviso de cotizaciones que vencen en 3 días o menos, dentro del panel de inicio (FR-V45) |
+| US-11 Vista imprimible de la cotización | FR-V21 | Iteración siguiente |
+| US-12 Días promedio entre `confirmado` y `despachado` en el panel | — | Iteración siguiente |
+| US-13 Metas mensuales por vendedor | FR-V23 | Iteración siguiente |
+| US-14 Stock al cotizar | FR-V24 | Requiere el módulo de Inventario |
+| US-18 Lista de clientes con ficha | — | Historia escrita, sin programar |
+| US-19 Tablero de pedidos por estado | — | Historia escrita, sin programar |
+| M-04 Motivo de pérdida visible solo si está perdida | FR-V28 | No alcanzó a programarse. Hoy el motivo es obligatorio al marcar `perdida` (FR-V10), pero el campo se ve siempre |
+| M-05 Buscar por folio y abrir el pedido desde la búsqueda | FR-V29 | No alcanzó a programarse. Hoy se busca por RUT o nombre (FR-V13) |
+
+Las tareas de estas historias están en [`tasks.md`](tasks.md), sección "Fuera de este MVP (no implementar)", sin casilla.
 
 ### Iteración 2 (3 – 16 nov): modificaciones e incremental
 
@@ -90,6 +118,8 @@ Cada persona revisa el trabajo de alguien del otro equipo: Pedro ↔ Joaquín, F
 | M-05 | US-07 | En la búsqueda se ven los pedidos de cada cliente, pero no se pueden abrir, y no se puede buscar por folio. | Hacer clic en un pedido lo abre en "Pedidos de Venta", y se puede buscar por folio (por ejemplo, `NV-1037`). | Francisca |
 | M-06 | US-03 | Con los datos de demostración hay 39 pedidos en un solo selector, y encontrar uno es lento. | Sobre el selector se agrega un filtro por estado y por vendedor. | Sebastián |
 
+**Estado al 29 de noviembre**: M-01, M-02, M-03 y M-06 están hechas. M-04 y M-05 quedan **fuera de este MVP** (no se implementan en esta versión).
+
 #### Incremental (funcionalidad nueva)
 
 | US | Responsable | Revisa | Nota |
@@ -106,13 +136,13 @@ US-11, US-13 y US-14 pasan a la iteración 3 (17 – 29 nov), junto con US-15 (1
 
 El 15 de noviembre el profe nos dijo que el módulo se veía casi igual al template, y en la ayudantía del 16 que faltaba seguridad (cuenta y contraseña). Por eso la iteración 3 tiene seis historias, una por integrante: US-15 a US-17 son de **seguridad** (quién entra y qué puede hacer) y US-18 a US-20 cambian las **pantallas** que más se parecían al template. Cada historia se subió en su rama con un *pull request* revisado por otro compañero (PR #23, #26, #29, #30 y #32), y cada uno registró su decisión como issue (#22, #24, #25, #27, #28, #31 y #33).
 
-| US | Responsable | Revisa | Estado al 23 nov |
+| US | Responsable | Revisa | Estado al 29 nov |
 |---|---|---|---|
 | US-15 Iniciar sesión | Francisca | Pedro | Hecha |
 | US-16 Permisos por rol | Pedro | Joaquín | Hecha |
 | US-17 Cuentas del equipo | Joaquín | Ezequiel | Hecha |
-| US-18 Lista de clientes | Ezequiel | Antonio | Pendiente |
-| US-19 Tablero de pedidos | Antonio | Sebastián | Pendiente |
+| US-18 Lista de clientes | Ezequiel | Antonio | Fuera de este MVP |
+| US-19 Tablero de pedidos | Antonio | Sebastián | Fuera de este MVP |
 | US-20 Panel de inicio | Sebastián | Francisca | Hecha |
 
 ---
@@ -432,7 +462,7 @@ El 15 de noviembre el profe nos dijo que el módulo se veía casi igual al templ
 
 **Tablas**: `customers`, `sales_orders` (para el crédito usado y los últimos pedidos).
 
-**Estado**: Pendiente. Detalle en [`docs/historias-de-usuario/US-18-lista-de-clientes.md`](../../docs/historias-de-usuario/US-18-lista-de-clientes.md).
+**Estado**: Fuera de este MVP (especificada, no se implementa todavía). Detalle en [`docs/historias-de-usuario/US-18-lista-de-clientes.md`](../../docs/historias-de-usuario/US-18-lista-de-clientes.md).
 
 **Criterios de aceptación**:
 
@@ -456,7 +486,7 @@ El 15 de noviembre el profe nos dijo que el módulo se veía casi igual al templ
 
 **Tablas**: `sales_quotes`, `sales_orders`, `sales_order_status_history`, `lost_reasons`.
 
-**Estado**: Pendiente. Detalle en [`docs/historias-de-usuario/US-19-tablero-de-pedidos.md`](../../docs/historias-de-usuario/US-19-tablero-de-pedidos.md).
+**Estado**: Fuera de este MVP (especificada, no se implementa todavía). Detalle en [`docs/historias-de-usuario/US-19-tablero-de-pedidos.md`](../../docs/historias-de-usuario/US-19-tablero-de-pedidos.md).
 
 **Criterios de aceptación**:
 
@@ -533,20 +563,20 @@ El 15 de noviembre el profe nos dijo que el módulo se veía casi igual al templ
 
 **Requisitos incrementales** (US-09 a US-14; US-09, US-10 y US-12 en la iteración 2, el resto en la iteración 3):
 
-- **FR-V19** (US-09): Solo el perfil jefe/a de ventas DEBE poder crear, editar y desactivar productos y precios de la lista. Un precio DEBE ser mayor que 0. Un producto desactivado no se ofrece en documentos nuevos, pero se mantiene en los antiguos.
-- **FR-V20** (US-10): El sistema DEBE marcar como vencida toda cotización abierta cuya vigencia ya pasó, e impedir confirmarla sin extender la vigencia. El motivo "Cotización vencida" DEBE agregarse a la lista de motivos de pérdida.
-- **FR-V21** (US-11): El sistema DEBE generar una vista imprimible de la cotización sin costos ni margen, y avisar si tiene un descuento sin aprobar.
+- **FR-V19** (US-09): Solo el perfil jefe/a de ventas DEBE poder crear, editar y desactivar productos y precios de la lista. Un precio DEBE ser mayor que 0. Un producto desactivado no se ofrece en documentos nuevos, pero se mantiene en los antiguos. **(Fuera de este MVP: no implementar.)**
+- **FR-V20** (US-10): El sistema DEBE marcar como vencida toda cotización abierta cuya vigencia ya pasó, e impedir confirmarla sin extender la vigencia. El motivo "Cotización vencida" DEBE agregarse a la lista de motivos de pérdida. **(Fuera de este MVP: no implementar.)**
+- **FR-V21** (US-11): El sistema DEBE generar una vista imprimible de la cotización sin costos ni margen, y avisar si tiene un descuento sin aprobar. **(Fuera de este MVP: no implementar.)**
 - **FR-V22** (US-12): Cada cambio de estado de un documento DEBE guardarse en un historial que solo admite agregar registros (estado anterior, estado nuevo, fecha y perfil).
-- **FR-V23** (US-13): El sistema DEBE permitir una meta mensual por vendedor y mostrar el avance; el vendedor/a ve solo la suya.
-- **FR-V24** (US-14): El sistema DEBE mostrar el stock disponible al agregar un producto y advertir (sin bloquear la cotización) cuando la cantidad lo supera.
+- **FR-V23** (US-13): El sistema DEBE permitir una meta mensual por vendedor y mostrar el avance; el vendedor/a ve solo la suya. **(Fuera de este MVP: no implementar.)**
+- **FR-V24** (US-14): El sistema DEBE mostrar el stock disponible al agregar un producto y advertir (sin bloquear la cotización) cuando la cantidad lo supera. **(Fuera de este MVP: no implementar.)**
 
 **Requisitos de las modificaciones** (iteración 2):
 
 - **FR-V25** (M-01): Todos los montos del documento DEBEN mostrarse con formato de pesos chilenos; el valor guardado sigue siendo numérico.
 - **FR-V26** (M-02): Los campos de un documento cerrado DEBEN verse deshabilitados, sin la opción de quitar líneas.
 - **FR-V27** (M-03): El documento DEBE mostrar el motivo de su última solicitud de descuento. Rechazar una solicitud DEBE exigir un comentario, que queda guardado con la decisión y lo ve el vendedor.
-- **FR-V28** (M-04): El motivo de pérdida DEBE pedirse y mostrarse solo cuando el estado es `perdida`.
-- **FR-V29** (M-05): La búsqueda DEBE encontrar clientes por el folio de sus pedidos, y cada pedido de los resultados DEBE abrirse al hacer clic.
+- **FR-V28** (M-04): El motivo de pérdida DEBE pedirse y mostrarse solo cuando el estado es `perdida`. **(Fuera de este MVP: no implementar.)**
+- **FR-V29** (M-05): La búsqueda DEBE encontrar clientes por el folio de sus pedidos, y cada pedido de los resultados DEBE abrirse al hacer clic. **(Fuera de este MVP: no implementar.)**
 - **FR-V30** (M-06): La lista de documentos DEBE poder filtrarse por estado y por vendedor.
 
 **Requisitos incrementales de autenticación** (US-15, Iteración 3):

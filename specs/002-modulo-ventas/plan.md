@@ -97,8 +97,10 @@ tests/
 | 3. Perfil + extensión | Perfil de Ventas, reglas de negocio, líneas, crédito, aprobaciones, panel | ✓ |
 | 4. Calidad | Pruebas de Ventas, revisión visual en escritorio y móvil | ✓ |
 | 5. Documentación | README, análisis de escalabilidad, riesgos y guion de presentación | ✓ |
-| 6. Iteración 2 (3 – 16 nov) | Dos equipos según el feedback del avance 02: **modificaciones** M-01 a M-06 (ajustes a US-02, 03, 04, 05 y 07) e **incremental** US-09, US-10 y US-12. Versión integrada el 16 de noviembre | En curso |
-| 7. Iteración 3 (17 – 29 nov) | US-11, US-13 y US-14; README final y ensayo | Pendiente |
+| 6. Iteración 2 (3 – 16 nov) | Dos equipos según el feedback del avance 02: **modificaciones** M-01 a M-06 (ajustes a US-02, 03, 04, 05 y 07) e **incremental** US-09, US-10 y US-12 | ✓ M-01, M-02, M-03, M-06 y el historial de US-12. M-04, M-05, US-09 y US-10 quedan fuera de este MVP |
+| 7. Iteración 3 (16 – 29 nov) | Seguridad y pantallas propias: US-15, US-16, US-17 y US-20 (más US-18 y US-19 escritas como historia); README final y ensayo | ✓ US-15, US-16, US-17 y US-20. US-11, US-13, US-14, US-18 y US-19 quedan fuera de este MVP |
+
+El alcance exacto del MVP presentado el 30 de noviembre, y lo que **no** se implementa, está en [`spec.md`, Alcance del MVP presentado](spec.md#alcance-del-mvp-presentado-30-nov).
 
 ## Seguimiento de Complejidad
 

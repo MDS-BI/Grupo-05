@@ -84,7 +84,6 @@
 - [X] T039 [P] README: instalación, uso, estructura y pruebas
 - [X] T040 [P] `docs/analisis-escalabilidad.md`, `docs/riesgos-y-sesgos.md` y `docs/guion-presentacion.md`
 - [X] T041 Constitución v1.1.0: principio V de privacidad y sesgos de datos
-- [ ] T042 Revisión del grupo y ensayo de la presentación de 5 minutos (todos los integrantes)
 - [X] T043 Incorporar el feedback del avance 01: borrar `plan.md` de la raíz, historias de usuario en el spec, reparto por persona y versión integrada (26 de octubre)
 
 ## Fase 11: Avance para la revisión del 22 de octubre
@@ -93,7 +92,6 @@
 - [X] T045 MER con colores por origen (base, nuevo, otro módulo) y estados alineados con la app
 - [X] T046 `data-model.md`: sección de compatibilidad con la estructura base, normalización (3FN) e historias → tablas
 - [X] T047 README con módulo asignado, integrantes y propósito
-- [ ] T048 Registrar las decisiones de `docs/decisiones.md` como Issues
 - [X] T049 Reglas tras la revisión interna: no borrar documentos cerrados ni clientes con ellos (FR-V17); motivo obligatorio y vendedor solicitante en las aprobaciones (FR-V18); `perdida` desde `cotización`; exportar, importar y borrar solo para jefe/a
 - [X] T050 MER simplificado para la presentación (`docs/mer-nucleo.png`)
 - [X] T051 Segunda revisión interna: folio único por serie, solo jefe/a cambia el crédito y carga la demo, montos y folio también en `sales_quotes`, tabla de estados MVP → MER
@@ -110,33 +108,18 @@ Ajustes a historias que ya funcionan. Detalle y criterios en [`spec.md`](spec.md
 - [X] T057 [M-03][US4] Pedir un comentario obligatorio al rechazar en el panel; guardarlo en `discount_approvals` (columna nueva `decision_comment`, avisar a Joaquín para el MER) y mostrarlo en el pedido (Sebastián)
 - [X] T058 [M-06][US3] Filtro por estado y por vendedor sobre el selector de pedidos (Sebastián)
 - [ ] T059 [P][M-03][M-06] Pruebas: motivo visible, rechazo sin comentario bloqueado, filtro por estado (Sebastián)
-- [ ] T060 [M-04][US5] Mostrar "Motivo de pérdida" solo cuando el estado es `perdida`, y volver a ocultarlo si el estado cambia (Francisca)
-- [ ] T061 [M-05][US7] Buscar también por folio de pedido (`NV-1037` o `1037`) en `search.js` (Francisca)
-- [ ] T062 [M-05][US7] Hacer clic en un pedido de los resultados lo abre en "Pedidos de Venta" (Francisca)
-- [ ] T063 [P][M-04][M-05] Pruebas: motivo oculto en un pedido facturado, búsqueda por folio y clic que abre el pedido (Francisca)
 
 ## Fase 13: Iteración 2, equipo Incremental (3 – 16 nov)
 
-Funcionalidad nueva. Detalle y criterios en [`spec.md`](spec.md#incremental-funcionalidad-nueva).
+Funcionalidad nueva. Detalle y criterios en [`spec.md`](spec.md#incremental-funcionalidad-nueva). US-09 y US-10 no alcanzaron a programarse: sus tareas están en "Fuera de este MVP", al final.
 
-- [ ] T064 [US9] Guardar la lista de precios en `localStorage` (clave `erp_base_module:price_list`), partiendo de la lista del perfil la primera vez (Joaquín)
-- [ ] T065 [US9] Pantalla "Lista de precios" solo para jefe/a: editar precio, agregar producto y desactivar; precio > 0 (Joaquín)
-- [ ] T066 [US9] Productos desactivados fuera del selector de líneas nuevas, pero visibles en documentos antiguos (Joaquín)
-- [ ] T067 [P][US9] Pruebas: el precio nuevo no cambia pedidos antiguos; el vendedor no puede editar precios (Joaquín)
-- [ ] T068 [US10] Función pura `quoteExpiry(doc, hoy)` en `sales-logic.js` que devuelve "vigente", "por vencer" (3 días o menos) o "vencida" (Ezequiel)
-- [ ] T069 [US10] Lista "Por vencer" en el panel y aviso de cotización vencida en el formulario; no confirmar sin extender la vigencia (Ezequiel)
-- [ ] T070 [US10] Agregar "Cotización vencida" a los motivos de pérdida en `ventas.js` (Ezequiel)
-- [ ] T071 [P][US10] Pruebas unitarias de `quoteExpiry` (incluido el caso que vence hoy) y de integración del panel (Ezequiel)
 - [X] T072 [US12] Agregar `sales_order_status_history` al MER y a `data-model.md` (Joaquín, con Antonio)
 - [X] T073 [US12] Guardar un registro por cada cambio de estado (estado anterior, nuevo, fecha y perfil) en `storage.js`, sin permitir editarlo ni borrarlo (Antonio)
-- [ ] T074 [US12] Mostrar el historial en el pedido y los días promedio entre `confirmado` y `despachado` en el panel (Antonio)
+- [X] T074 [US12] Mostrar el historial en el pedido, con fecha y nombre de quien hizo cada cambio (Antonio). Los días promedio en el panel quedan fuera de este MVP (ver más abajo)
 - [ ] T075 [P][US12] Pruebas: el historial crece con cada cambio y no se puede modificar (Antonio)
 
 ## Fase 14: Versión integrada de la iteración 2 (16 nov)
 
-- [ ] T076 Cada rama con su *pull request* revisado por la pareja del otro equipo (Pedro ↔ Joaquín, Francisca ↔ Ezequiel, Sebastián ↔ Antonio)
-- [ ] T077 Unir todo en `main`, correr `npx vitest run` (todas en verde) y revisar a mano con `npm run dev` en los dos perfiles
-- [ ] T078 Actualizar el estado de las historias en `spec.md`, las capturas de `docs/capturas/` y el README
 
 ## Fase 15: Iteración 3, seguridad y pantallas propias (16 – 29 nov)
 
@@ -150,12 +133,49 @@ Funcionalidad nueva. Detalle y criterios en [`spec.md`](spec.md#incremental-func
 - [X] T084 [US17] Pantalla "Equipo" solo para jefe/a: crear cuenta (correo único, contraseña de 8+ caracteres con número), desactivar/reactivar, restablecer contraseña; cambio obligatorio al entrar; no se puede desactivar al último jefe/a
 - [X] T085 [US17] Vendedores nuevos aparecen como opción en "Vendedor" y en los filtros
 - [X] T086 [US20] Panel: saludo con nombre y fecha, "Mis pendientes de hoy" (vendedor/a) o "Por revisar hoy" (jefe/a), clic que abre el pedido o el cliente, acciones con nombres de ventas y marca "Distribuidora Biobío"
-- [X] T087 [P][US15][US16][US17][US20] Pruebas de integración de la iteración 3 (17 nuevas; 159 en total, todas en verde)
+- [X] T087 [P][US15][US16][US17][US20] Pruebas de integración de la iteración 3 (17 nuevas; con las 3 de M-01 y M-02 son 162 en total, todas en verde)
 - [X] T088 `docs/usuarios-y-roles.md`, tabla `users` y `sales_order_status_history` en el MER y en `data-model.md`, README con cuentas de prueba
-- [ ] T089 [US18] Lista de clientes con buscador, orden por columna y ficha (Ezequiel)
-- [ ] T090 [US19] Tablero de pedidos por estado con botón "Avanzar" (Antonio)
-- [ ] T091 [US12] Días promedio entre `confirmado` y `despachado` en el panel (Antonio)
-- [ ] T092 Ensayo de la presentación con la página (todos)
+
+## Fuera de este MVP (no implementar)
+
+**Importante para `/speckit.implement`**: el MVP que presentamos el 30 de noviembre es todo lo marcado `[X]` arriba (más las pruebas T059 y T075). Las tareas de esta sección **no son parte del MVP**: están especificadas para una próxima iteración y **no deben implementarse** al regenerar el módulo. Por eso no tienen casilla. Los requisitos que les corresponden están marcados igual en `spec.md` (sección "Alcance del MVP presentado").
+
+**Modificaciones M-04 y M-05 (iteración 2)**
+
+- T060 [M-04][US5] Mostrar "Motivo de pérdida" solo cuando el estado es `perdida`, y volver a ocultarlo si el estado cambia (Francisca)
+- T061 [M-05][US7] Buscar también por folio de pedido (`NV-1037` o `1037`) en `search.js` (Francisca)
+- T062 [M-05][US7] Hacer clic en un pedido de los resultados lo abre en "Pedidos de Venta" (Francisca)
+- T063 [P][M-04][M-05] Pruebas: motivo oculto en un pedido facturado, búsqueda por folio y clic que abre el pedido (Francisca)
+
+**US-09 Lista de precios editable y US-10 Cotizaciones por vencer y vencidas (iteración 2)**
+
+- T064 [US9] Guardar la lista de precios en `localStorage` (clave `erp_base_module:price_list`), partiendo de la lista del perfil la primera vez (Joaquín)
+- T065 [US9] Pantalla "Lista de precios" solo para jefe/a: editar precio, agregar producto y desactivar; precio > 0 (Joaquín)
+- T066 [US9] Productos desactivados fuera del selector de líneas nuevas, pero visibles en documentos antiguos (Joaquín)
+- T067 [P][US9] Pruebas: el precio nuevo no cambia pedidos antiguos; el vendedor no puede editar precios (Joaquín)
+- T068 [US10] Función pura `quoteExpiry(doc, hoy)` en `sales-logic.js` que devuelve "vigente", "por vencer" (3 días o menos) o "vencida" (Ezequiel)
+- T069 [US10] Lista "Por vencer" en el panel y aviso de cotización vencida en el formulario; no confirmar sin extender la vigencia (Ezequiel)
+- T070 [US10] Agregar "Cotización vencida" a los motivos de pérdida en `ventas.js` (Ezequiel)
+- T071 [P][US10] Pruebas unitarias de `quoteExpiry` (incluido el caso que vence hoy) y de integración del panel (Ezequiel)
+
+Nota: los avisos de cotizaciones que vencen en 3 días o menos (o ya vencidas) sí están en el MVP, dentro del panel de inicio (US-20, FR-V45, T086).
+
+**US-18, US-19 y promedio de días de US-12 (iteración 3)**
+
+- T089 [US18] Lista de clientes con buscador, orden por columna y ficha (Ezequiel)
+- T090 [US19] Tablero de pedidos por estado con botón "Avanzar" (Antonio)
+- T091 [US12] Días promedio entre `confirmado` y `despachado` en el panel (Antonio)
+
+## Tareas del grupo (no son de implementación)
+
+Trabajo de organización del equipo. No se programan.
+
+- T042 Revisión del grupo y ensayo de la presentación de 5 minutos (todos los integrantes)
+- T048 Registrar las decisiones de `docs/decisiones.md` como Issues
+- T076 Cada rama con su *pull request* revisado por la pareja del otro equipo (Pedro ↔ Joaquín, Francisca ↔ Ezequiel, Sebastián ↔ Antonio)
+- T077 Unir todo en `main`, correr `npx vitest run` (todas en verde) y revisar a mano con `npm run dev` en los dos perfiles
+- T078 Actualizar el estado de las historias en `spec.md`, las capturas de `docs/capturas/` y el README
+- T092 Ensayo de la presentación con la página (todos)
 
 ## Dependencias
 

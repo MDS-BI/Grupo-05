@@ -1,66 +1,103 @@
-# Guion de Presentación (5 minutos) · Grupo 5 · Ventas
+# Guion de Presentación (5 minutos + 2 de preguntas) · Grupo 5 · Ventas
 
-El profesor elige **a una persona del grupo al azar**, así que los seis tenemos que poder decir este guion. Se presenta **directo en la página**, sin diapositivas. Cada parte tiene su tiempo y una idea clave para recordar.
+**Versión del 26 de noviembre** (la que se mandó al grupo). Puede ir cambiando.
 
-## Antes de empezar (dejar la pantalla lista)
+**Idea central:** *"Esto es lo que dicen nuestros specs, y aquí lo ven funcionando."* No es una venta: hay que mostrar que el MVP funciona, cumple los objetivos y no es genérico.
 
-1. Abrir la app (`npm run dev` o el link publicado) en una ventana grande.
-2. Entrar como **jefa** (`jefa@biobio.cl` / `Jefa2026`), apretar **Cargar datos de demostración** (abajo en el Panel) y cerrar sesión.
-3. Dejar abierta la pantalla de entrada. En otra pestaña, abrir `docs/mer.png`.
+**Duración:** 5 minutos de presentación + 2 minutos de preguntas. Presenta alguien al azar, así que los seis tenemos que saberlo.
 
----
+| Tiempo | Parte | Qué cubre |
+|---|---|---|
+| 0:00 – 0:30 | Para quién y qué problema | Rúbrica 3: cliente y usuarios |
+| 0:30 – 1:00 | Usuarios y roles | Rúbrica 5: página principal y menús |
+| 1:00 – 2:50 | Demo: cada paso es una historia | Rúbrica 2: funcional y no genérico |
+| 2:50 – 3:30 | Datos (MER) | Rúbrica 2 y 4 |
+| 3:30 – 4:10 | Riesgos y sesgos | Rúbrica 5 |
+| 4:10 – 4:35 | Método de análisis y escalabilidad | Panel y crecimiento |
+| 4:35 – 5:00 | Cómo lo desarrollamos (SDD) | Rúbrica 6 |
 
-## 0:00 – 0:30 · El problema y el cliente
+## 0:00 – 0:30 · Para quién y qué problema
 
-> "Nuestro cliente es **Distribuidora Biobío**, una empresa chica que vende materiales de construcción a constructoras, colegios y ferreterías. Hoy hace sus cotizaciones en planillas y por correo. Tiene tres problemas: pierde ventas y no sabe por qué, cada vendedor da el descuento que quiere, y a veces le vende a clientes que ya no tienen crédito."
+> "Somos el Grupo 5 y nos tocó el módulo de Ventas. Lo pensamos para **Distribuidora Biobío**, una pyme que vende materiales de construcción a constructoras, colegios y ferreterías. Hoy cotiza con planillas y correos. Por eso **pierde ventas sin saber por qué**, **cada vendedor da el descuento que quiere** y a veces **le vende a clientes sin crédito**. Nuestro spec describe ese problema y cómo lo resolvemos, y eso es lo que les vamos a mostrar funcionando."
 
-Idea clave: **cotizar rápido, controlar el crédito y los descuentos, y saber por qué se pierden ventas.**
+Frase clave: **cotizar rápido, controlar crédito y descuentos, aprender de lo que se pierde.**
 
-## 0:30 – 1:10 · Quién usa el sistema y qué puede hacer
+## 0:30 – 1:00 · Usuarios y roles
 
-> "El sistema lo usan dos tipos de personas, cada una con su propia cuenta. El **vendedor** crea clientes y cotizaciones, pero solo puede cambiar sus propios pedidos. La **jefa de ventas** aprueba los descuentos de más de 10 %, decide cuánto crédito tiene cada cliente, ve cuánto gana la empresa en cada venta y maneja las cuentas del equipo. Cada regla se revisa dos veces: en la pantalla y al guardar los datos. Así nadie se puede saltar un permiso."
+> "El sistema tiene dos usuarios con cuenta. El **vendedor** crea clientes y cotizaciones, pero solo cambia sus propios pedidos. La **jefa de ventas** aprueba descuentos sobre 10 %, decide el crédito, ve el margen y maneja las cuentas. Finanzas y Gerencia quedan fuera del MVP. Cada permiso se revisa en la pantalla y también por dentro del sistema, para que nadie se lo salte."
 
-Idea clave: **cada uno ve y hace solo lo que le toca.** (Detalle en `docs/usuarios-y-roles.md`.)
+Frase clave: **dos roles, cada uno ve y hace solo lo que le toca.**
 
-## 1:10 – 3:20 · Demostración en vivo
+## 1:00 – 2:50 · Demo en vivo (cada paso es una historia de usuario)
 
-1. **Entrar como Camila** (`camila@biobio.cl` / `Venta2026`). "La página la saluda por su nombre y le muestra lo que tiene que hacer hoy: cotizaciones que están por vencer y clientes que tiene que llamar." (20 s)
-2. **Pedidos de Venta → nueva cotización**: elegir un cliente, agregar dos productos y poner **15 % de descuento** en uno. "El vendedor ya dice Camila y no se puede cambiar. El IVA y el total se calculan solos. Como el descuento es más de 10 %, el sistema le pide explicar por qué." Guardar. (40 s)
-3. Abrir un pedido de **Diego**: "Camila lo puede ver, pero no lo puede cambiar: dice *solo lectura*." (10 s)
-4. **Cerrar sesión** y entrar como **Andrea, la jefa**. "En su página aparece *Aprobar descuento*. Si dice que no, tiene que escribir por qué." Aprobar o rechazar con un comentario. Mostrar **cuánto se gana** en el pedido y el **historial de estados**, que dice quién hizo cada cambio y cuándo. (40 s)
-5. **Equipo**: "La jefa crea las cuentas, las desactiva cuando alguien se va (no se borran, para no perder sus ventas) y cambia la contraseña si alguien la olvida. Si alguien se equivoca 5 veces con la contraseña, la cuenta se bloquea 15 minutos." (20 s)
+1. **Entrar como Camila** (`camila@biobio.cl` / `Venta2026`) · **US-15**: "Es un inicio de sesión real. Si alguien se equivoca 5 veces, la cuenta se bloquea 15 minutos." (10 s)
+2. **Panel de inicio** · **US-20**: "La saluda por su nombre y le muestra sus pendientes de hoy. Cada pendiente se abre con un clic." (15 s)
+3. **Nueva cotización** · **US-02 y US-04**: elegir un cliente, 2 productos y poner **15 % de descuento** en uno. "Los precios salen de la lista, el IVA y el total se calculan solos, el vendedor ya dice Camila y, como el descuento pasa el 10 %, pide un motivo." Guardar. (35 s)
+4. **Pedido de Diego** · **US-16**: "Camila lo puede ver, pero dice *solo lectura*: no lo puede cambiar." (10 s)
+5. **Cerrar sesión y entrar como Andrea, la jefa** (`jefa@biobio.cl` / `Jefa2026`) · **US-04, US-12 y US-03**: abrir *Aprobar descuento*. "Si lo rechaza, tiene que escribir por qué." Aprobar con un comentario. Mostrar el **margen** (solo ella lo ve) y el **historial de estados** con quién hizo cada cambio. "Si el pedido pasara el crédito del cliente, no se podría confirmar." (35 s)
+6. **Equipo** · **US-17**: "La jefa crea cuentas y las desactiva cuando alguien se va. No se borran, para no perder sus ventas." (15 s)
 
-## 3:20 – 4:00 · Cómo se guardan los datos (mostrar `docs/mer.png`)
+Cierre del bloque: *"Esto no es la plantilla con otro nombre: roles, crédito, aprobaciones, IVA, RUT, historial y panel de pendientes son propios del módulo de ventas."*
 
-> "Este es nuestro diagrama de datos. Partimos del modelo que nos dio el curso. Al centro está el **pedido de venta** con sus productos, conectado a los clientes, los productos y la lista de precios. Agregamos cuatro tablas nuestras, cada una por una razón: **motivos de pérdida**, para saber por qué se pierde una venta; **aprobaciones de descuento**, para que nadie regale la ganancia; **historial de estados**, para saber quién hizo qué; y **usuarios**, para las cuentas y los permisos."
+## 2:50 – 3:30 · Datos (mostrar `docs/mer.png`)
 
-## 4:00 – 4:35 · Riesgos con los datos y errores de juicio
+> "Al centro está el **pedido de venta** con sus líneas, conectado a clientes, productos y lista de precios. Todo lo que vieron en la demo está en el MER. Agregamos **4 tablas propias**: **motivos de pérdida**, **aprobaciones de descuento**, **historial de estados** y **usuarios**. Cada tabla y cada columna está justificada en el data-model. Y el modelo ya deja la conexión con Inventario, RR.HH., Logística y Finanzas."
 
-> "Las contraseñas nunca se guardan tal cual: se guardan convertidas en un código que no se puede leer. De los vendedores guardamos solo lo necesario, sin RUT ni dirección."
+Frase clave: **el pedido al centro, más 4 tablas nuestras, cada una con su porqué.**
 
-> "Usamos dos ideas del curso. La primera es el **sesgo de supervivencia**: si solo guardamos las ventas que se hicieron, nunca sabemos por qué perdemos las otras. Por eso, cuando se pierde una venta, el motivo es obligatorio. La segunda es la **suboptimización**: un vendedor que solo quiere vender más puede dar descuentos muy grandes y la empresa gana menos. Por eso los descuentos grandes los aprueba la jefa."
+## 3:30 – 4:10 · Riesgos y sesgos
 
-> "Lo que todavía falta: hoy todo se guarda en el navegador. Para una empresa real, los datos tienen que ir a un servidor."
+> "Las contraseñas no se guardan como texto: se guardan revueltas con un código distinto por persona. Hay bloqueo por intentos fallidos y la sesión se cierra a los 30 minutos sin uso. Del vendedor guardamos solo lo necesario, sin RUT ni dirección."
 
-## 4:35 – 5:00 · Cómo trabajamos y cierre
+> "Y el diseño evita dos sesgos del curso. **Sesgo de supervivencia**: si solo guardamos lo que se vendió, nunca sabemos por qué perdemos; por eso el motivo de pérdida es obligatorio. **Suboptimización**: un vendedor que solo busca vender más puede regalar el margen; por eso los descuentos grandes los aprueba la jefa."
 
-> "Trabajamos con **Spec Driven Development**, que significa que primero escribimos qué tiene que hacer el sistema y después lo programamos con ayuda de inteligencia artificial. Cada parte tiene un responsable, y antes de juntarla con el resto la revisa otro compañero en GitHub. El sistema tiene **159 pruebas automáticas** y todas pasan. Lo que sigue: una lista de clientes, un tablero de pedidos, poder cambiar la lista de precios y conectarlo con bodega y facturación."
+Frase clave: **contraseñas revueltas, pocos datos y dos sesgos que el diseño evita.**
 
----
+## 4:10 – 4:35 · Método de análisis y escalabilidad
 
-## Preguntas probables
+> "El **panel** es nuestro método de análisis: ventas del mes, tasa de conversión, margen, mejores clientes y un pronóstico con una recta de tendencia y el promedio de los últimos 3 meses. Hoy todo vive en el navegador; para una empresa real se necesita un servidor con base de datos, y el MER ya está separado en tablas para eso."
+
+Frase clave: **el panel es nuestro método de análisis; para crecer hace falta un servidor.**
+
+## 4:35 – 5:00 · Cómo lo desarrollamos (SDD)
+
+> "Trabajamos con Spec Driven Development: primero escribimos el spec, el plan, el data-model y las tareas, y después la IA hizo el código. Por eso se puede rehacer desde cero con la carpeta de specs. Cada historia tuvo un responsable y un pull request revisado por otro compañero, y tenemos **162 pruebas automáticas**. Gracias, quedamos atentos a sus preguntas."
+
+Frase clave: **primero los specs, después el código.**
+
+## Antes del lunes
+
+1. Unir el **PR #39** a main.
+2. Revisar que los specs describan **todo** lo que se muestra en la demo.
+3. **No tocar el código a mano.**
+4. Agregar el **anexo de uso de IA** (modelos, objetivo, fecha y prompts).
+5. Cada uno corre main en su computador y hace la demo una vez.
+
+## El día de la presentación
+
+- Abrir la app desde **main** con `npm run dev` (el link publicado queda de respaldo).
+- Entrar como jefa, apretar **Cargar datos de demostración**, cerrar sesión.
+- Tener `docs/mer.png` abierto en otra pestaña.
+
+**Si algo falla:**
+
+- No entra la contraseña: revisar la **V mayúscula** en `Venta2026`.
+- No hay datos: entrar como jefa y **cargar los datos de demostración**.
+- Falta tiempo: **saltar el paso 6** (Equipo) y decirlo en una frase.
+
+## Preguntas probables (2 minutos)
 
 | Pregunta | Respuesta corta |
 |---|---|
-| ¿Quién es el cliente y quién el usuario? | El cliente es la empresa que compra el sistema (Distribuidora Biobío). Los usuarios son los vendedores y la jefa de ventas. |
-| ¿Por qué solo dos tipos de usuario? | Son los que usan el sistema todos los días. Finanzas y gerencia quedan para después; gerencia solo podría mirar. |
-| ¿Cómo evitan que un vendedor se salte un permiso? | La regla está en la pantalla y también donde se guardan los datos (`storage.js`, `auth.js`). Las pruebas revisan las dos. |
-| ¿Cómo guardan las contraseñas? | Cada contraseña se mezcla con un código distinto por persona y se convierte con SHA-256, así no se puede leer. En una empresa real se usaría un método más fuerte (bcrypt o Argon2) en un servidor. |
-| ¿Por qué desactivar y no borrar una cuenta? | Para no perder de quién era cada pedido. Las ventas antiguas siguen con el nombre de quien las hizo. |
-| ¿Por qué cotización y pedido son un solo documento? | El modelo del curso tiene un solo tipo de documento; el estado muestra todo el camino, de cotización a pedido. En una base de datos real se pueden separar. |
-| ¿Cómo se calcula el IVA? | 19 % sobre el precio después del descuento: (subtotal − descuento) × 0,19. |
-| ¿Qué es el crédito usado? | La suma de los pedidos confirmados y despachados que todavía no se facturan. |
-| ¿Cómo funciona el pronóstico? | Se dibuja la recta que mejor sigue las ventas de los meses pasados (mínimos cuadrados) y se compara con el promedio de los últimos 3 meses. |
-| ¿Qué hizo la IA y qué hicieron ustedes? | Nosotros definimos el problema, las reglas y las historias de usuario. La IA escribió código a partir de eso, y nosotros lo revisamos y probamos. |
-| ¿Qué pasa si se borran los datos del navegador? | Se pierden. Por eso se pueden exportar e importar. En una versión real estarían en un servidor. |
-| ¿Dónde están las decisiones? | En `docs/decisiones.md` y en los Issues de GitHub. |
+| ¿Quién es el cliente y quién el usuario? | El cliente es la empresa (Distribuidora Biobío). Los usuarios son los vendedores y la jefa de ventas. |
+| ¿Por qué solo dos roles? | Son los que usan el módulo todos los días. Finanzas y Gerencia quedan para después. |
+| ¿Cómo evitan que un vendedor se salte un permiso? | La regla está en la pantalla y también donde se guardan los datos; las pruebas revisan las dos. |
+| ¿Cómo guardan las contraseñas? | Revueltas (hash SHA-256) con un código distinto por persona (sal). En producción, bcrypt o Argon2 en un servidor. |
+| ¿Por qué desactivar y no borrar? | Para no perder de quién era cada pedido. |
+| ¿Cómo se calcula el IVA? | 19 % sobre el neto: (subtotal − descuento) × 0,19. |
+| ¿Qué es el crédito usado? | La suma de pedidos confirmados y despachados que aún no se facturan. |
+| ¿Cómo funciona el pronóstico? | Recta de mínimos cuadrados sobre los meses cerrados, más el promedio de los últimos 3 meses. |
+| ¿Qué hizo la IA y qué hicieron ustedes? | Nosotros definimos el problema, las reglas y las historias; la IA escribió el código desde esos specs; nosotros revisamos y probamos. |
+| Si rehacemos el sistema desde los specs, ¿saldría igual? | Sí, esa es la idea de SDD: todo lo que mostramos está escrito en `specs/002-modulo-ventas` (spec, data-model y tareas). |
+| ¿En qué se diferencia del template? | Login con roles, aprobaciones de descuento, control de crédito, RUT, historial de estados, motivos de pérdida, panel de pendientes y pantalla Equipo. |
+| ¿Qué pasa si se borran los datos del navegador? | Se pierden; por eso se puede exportar e importar. En una versión real estarían en un servidor. |
